@@ -1,0 +1,11 @@
+Sort  (cost=165.66..170.66 rows=2000 width=54) (actual time=1.244..1.349 rows=2000 loops=1)
+  Sort Key: created_at DESC
+  Sort Method: quicksort  Memory: 197kB
+  Buffers: shared hit=39
+  ->  Seq Scan on users  (cost=0.00..56.00 rows=2000 width=54) (actual time=0.022..0.698 rows=2000 loops=1)
+        Filter: is_active
+        Buffers: shared hit=36
+Planning:
+  Buffers: shared hit=116
+Planning Time: 0.814 ms
+Execution Time: 1.496 ms

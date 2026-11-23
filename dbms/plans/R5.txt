@@ -1,0 +1,12 @@
+Sort  (cost=64.32..64.57 rows=100 width=76) (actual time=0.817..0.825 rows=100 loops=1)
+  Sort Key: full_name
+  Sort Method: quicksort  Memory: 34kB
+  Buffers: shared hit=39
+  ->  Seq Scan on users  (cost=0.00..61.00 rows=100 width=76) (actual time=0.012..0.334 rows=100 loops=1)
+        Filter: (is_active AND ((role)::text = 'teacher'::text))
+        Rows Removed by Filter: 1900
+        Buffers: shared hit=36
+Planning:
+  Buffers: shared hit=8
+Planning Time: 0.090 ms
+Execution Time: 0.843 ms

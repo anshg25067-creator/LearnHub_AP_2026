@@ -1,0 +1,12 @@
+Sort  (cost=152.53..152.54 rows=2 width=50) (actual time=1.839..1.839 rows=2 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=65
+  ->  HashAggregate  (cost=152.50..152.53 rows=2 width=50) (actual time=1.834..1.835 rows=2 loops=1)
+        Group Key: payment_status
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=65
+        ->  Seq Scan on payments  (cost=0.00..115.00 rows=5000 width=15) (actual time=0.004..0.343 rows=5000 loops=1)
+              Buffers: shared hit=65
+Planning Time: 0.037 ms
+Execution Time: 1.851 ms

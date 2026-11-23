@@ -1,0 +1,12 @@
+HashAggregate  (cost=161.25..161.26 rows=1 width=44) (actual time=1.955..1.956 rows=1 loops=1)
+  Group Key: currency
+  Batches: 1  Memory Usage: 24kB
+  Buffers: shared hit=65
+  ->  Seq Scan on payments  (cost=0.00..127.50 rows=4500 width=9) (actual time=0.013..0.866 rows=4500 loops=1)
+        Filter: ((payment_status)::text = 'successful'::text)
+        Rows Removed by Filter: 500
+        Buffers: shared hit=65
+Planning:
+  Buffers: shared hit=69
+Planning Time: 0.689 ms
+Execution Time: 2.001 ms

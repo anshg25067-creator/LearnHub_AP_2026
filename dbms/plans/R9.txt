@@ -1,0 +1,22 @@
+Sort  (cost=42.18..42.86 rows=270 width=86) (actual time=0.233..0.243 rows=270 loops=1)
+  Sort Key: c.created_at DESC
+  Sort Method: quicksort  Memory: 53kB
+  Buffers: shared hit=9
+  ->  Merge Join  (cost=19.93..31.28 rows=270 width=86) (actual time=0.118..0.187 rows=270 loops=1)
+        Merge Cond: (u.user_id = c.teacher_id)
+        Buffers: shared hit=9
+        ->  Index Scan using users_pkey on users u  (cost=0.28..141.28 rows=2000 width=17) (actual time=0.007..0.021 rows=100 loops=1)
+              Filter: is_active
+              Buffers: shared hit=4
+        ->  Sort  (cost=19.65..20.33 rows=270 width=77) (actual time=0.109..0.119 rows=270 loops=1)
+              Sort Key: c.teacher_id
+              Sort Method: quicksort  Memory: 51kB
+              Buffers: shared hit=5
+              ->  Seq Scan on courses c  (cost=0.00..8.75 rows=270 width=77) (actual time=0.009..0.053 rows=270 loops=1)
+                    Filter: ((course_status)::text = 'published'::text)
+                    Rows Removed by Filter: 30
+                    Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=141
+Planning Time: 0.482 ms
+Execution Time: 0.271 ms

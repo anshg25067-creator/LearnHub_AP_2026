@@ -1,0 +1,12 @@
+Sort  (cost=149.91..151.16 rows=500 width=49) (actual time=0.927..0.953 rows=500 loops=1)
+  Sort Key: created_at DESC
+  Sort Method: quicksort  Memory: 56kB
+  Buffers: shared hit=65
+  ->  Seq Scan on payments  (cost=0.00..127.50 rows=500 width=49) (actual time=0.007..0.821 rows=500 loops=1)
+        Filter: ((payment_status)::text = ANY ('{pending,failed}'::text[]))
+        Rows Removed by Filter: 4500
+        Buffers: shared hit=65
+Planning:
+  Buffers: shared hit=55
+Planning Time: 0.133 ms
+Execution Time: 0.978 ms

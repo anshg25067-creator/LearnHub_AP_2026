@@ -1,0 +1,49 @@
+Result  (cost=528.20..528.21 rows=1 width=80) (actual time=1.181..1.181 rows=1 loops=1)
+  Buffers: shared hit=255
+  InitPlan 1
+    ->  Aggregate  (cost=65.70..65.71 rows=1 width=8) (actual time=0.140..0.141 rows=1 loops=1)
+          Buffers: shared hit=36
+          ->  Seq Scan on users  (cost=0.00..61.00 rows=1880 width=0) (actual time=0.009..0.102 rows=1880 loops=1)
+                Filter: ((role)::text = 'student'::text)
+                Rows Removed by Filter: 120
+                Buffers: shared hit=36
+  InitPlan 2
+    ->  Aggregate  (cost=61.25..61.26 rows=1 width=8) (actual time=0.068..0.068 rows=1 loops=1)
+          Buffers: shared hit=36
+          ->  Seq Scan on users users_1  (cost=0.00..61.00 rows=100 width=0) (actual time=0.001..0.066 rows=100 loops=1)
+                Filter: ((role)::text = 'teacher'::text)
+                Rows Removed by Filter: 1900
+                Buffers: shared hit=36
+  InitPlan 3
+    ->  Aggregate  (cost=8.75..8.76 rows=1 width=8) (actual time=0.017..0.017 rows=1 loops=1)
+          Buffers: shared hit=5
+          ->  Seq Scan on courses  (cost=0.00..8.00 rows=300 width=0) (actual time=0.003..0.011 rows=300 loops=1)
+                Buffers: shared hit=5
+  InitPlan 4
+    ->  Aggregate  (cost=9.43..9.44 rows=1 width=8) (actual time=0.020..0.020 rows=1 loops=1)
+          Buffers: shared hit=5
+          ->  Seq Scan on courses courses_1  (cost=0.00..8.75 rows=270 width=0) (actual time=0.001..0.014 rows=270 loops=1)
+                Filter: ((course_status)::text = 'published'::text)
+                Rows Removed by Filter: 30
+                Buffers: shared hit=5
+  InitPlan 5
+    ->  Aggregate  (cost=105.50..105.51 rows=1 width=8) (actual time=0.218..0.219 rows=1 loops=1)
+          Buffers: shared hit=43
+          ->  Seq Scan on enrollments  (cost=0.00..93.00 rows=5000 width=0) (actual time=0.001..0.114 rows=5000 loops=1)
+                Buffers: shared hit=43
+  InitPlan 6
+    ->  Aggregate  (cost=138.75..138.76 rows=1 width=8) (actual time=0.341..0.341 rows=1 loops=1)
+          Buffers: shared hit=65
+          ->  Seq Scan on payments  (cost=0.00..127.50 rows=4500 width=0) (actual time=0.001..0.250 rows=4500 loops=1)
+                Filter: ((payment_status)::text = 'successful'::text)
+                Rows Removed by Filter: 500
+                Buffers: shared hit=65
+  InitPlan 7
+    ->  Aggregate  (cost=138.75..138.76 rows=1 width=32) (actual time=0.374..0.374 rows=1 loops=1)
+          Buffers: shared hit=65
+          ->  Seq Scan on payments payments_1  (cost=0.00..127.50 rows=4500 width=5) (actual time=0.001..0.245 rows=4500 loops=1)
+                Filter: ((payment_status)::text = 'successful'::text)
+                Rows Removed by Filter: 500
+                Buffers: shared hit=65
+Planning Time: 0.097 ms
+Execution Time: 1.200 ms

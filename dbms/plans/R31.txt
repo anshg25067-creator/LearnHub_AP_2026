@@ -1,0 +1,14 @@
+Sort  (cost=118.05..118.06 rows=3 width=15) (actual time=1.118..1.119 rows=3 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=43
+  ->  HashAggregate  (cost=118.00..118.03 rows=3 width=15) (actual time=1.113..1.113 rows=3 loops=1)
+        Group Key: enrollment_status
+        Batches: 1  Memory Usage: 24kB
+        Buffers: shared hit=43
+        ->  Seq Scan on enrollments  (cost=0.00..93.00 rows=5000 width=7) (actual time=0.008..0.370 rows=5000 loops=1)
+              Buffers: shared hit=43
+Planning:
+  Buffers: shared hit=81
+Planning Time: 0.552 ms
+Execution Time: 1.140 ms
